@@ -9,6 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
@@ -79,11 +80,15 @@ public class EscapeRopeItem extends GAGItem {
 			if (teleportPos != null) {
 				var durabilityUsed = player.blockPosition().distManhattan(teleportPos);
 				var durabilityLeft = stack.getMaxDamage() - stack.getDamageValue();
-				if (creative || durabilityUsed <= durabilityLeft) {
+				if (!creative && durabilityUsed > durabilityLeft) {
+					player.broadcastBreakEvent(player.getUsedItemHand());
+					player.awardStat(Stats.ITEM_BROKEN.get(this));
+					stack.shrink(1);
+				} else {
 					stack.hurtAndBreak(durabilityUsed, player, (p) -> p.broadcastBreakEvent(p.getUsedItemHand()));
-					player.teleportTo(teleportPos.getX() + 0.5, teleportPos.getY() + 0.5, teleportPos.getZ() + 0.5);
-					level.playSound(null, teleportPos, GAGSounds.TELEPORT.get(), SoundSource.PLAYERS, 0.5f, 1f);
 				}
+				player.teleportTo(teleportPos.getX() + 0.5, teleportPos.getY() + 0.5, teleportPos.getZ() + 0.5);
+				level.playSound(null, teleportPos, GAGSounds.TELEPORT.get(), SoundSource.PLAYERS, 0.5f, 1f);
 			} else {
 				player.sendSystemMessage(Component.translatable("item.gag.escape_rope.no_space").withStyle(ChatFormatting.RED));
 				level.playSound(null, player.blockPosition(), GAGSounds.TELEPORT_FAIL.get(), SoundSource.PLAYERS, 0.6f, 1f);

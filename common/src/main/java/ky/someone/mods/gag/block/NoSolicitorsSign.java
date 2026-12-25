@@ -191,7 +191,7 @@ public class NoSolicitorsSign extends Block {
 		var type = entity.getType();
 		if ((type == EntityType.WANDERING_TRADER || type == EntityType.TRADER_LLAMA)
 		    && level instanceof ServerLevel serverLevel) {
-			if (blockWandererSpawn(serverLevel, entity.getOnPos())) {
+			if (blockWandererSpawn(serverLevel, entity.blockPosition())) {
 				return EventResult.interruptFalse();
 			}
 		}
