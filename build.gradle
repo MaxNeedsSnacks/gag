@@ -16,9 +16,8 @@ allprojects {
 
 	repositories {
 		maven {
-			url "https://maven.saps.dev/minecraft"
+			url "https://maven.ftb.dev/releases"
 			content {
-				includeGroup "dev.latvian.mods"
 				includeGroup "dev.ftb.mods"
 			}
 		}
