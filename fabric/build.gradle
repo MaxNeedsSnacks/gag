@@ -80,7 +80,8 @@ if(ENV.CURSE_API_KEY) {
                 requiredDependency 'ftb-library-fabric'
             }
 
-            mainArtifact(remapJar) {
+            // CurseGradle calls the removed getArchivePath() when given a task.
+            mainArtifact(remapJar.archiveFile.get().asFile) {
                 displayName = "$mod_name Fabric $project.version"
             }
         }
