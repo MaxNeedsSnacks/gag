@@ -93,17 +93,17 @@ public class TemporalPouchItem extends GAGItem {
 			return;
 		}
 
-		if (level.getGameTime() % 20 == 0) {
+		if (SandsOfTime.DO_GRAINS_PASSIVE_GAIN.get() && level.getGameTime() % 20 == 0) {
 			int storedGrains = getStoredGrains(stack);
-			if (storedGrains + 20 < SandsOfTime.POUCH_CAPACITY.get()) {
-				setStoredGrains(stack, storedGrains + 20);
+			if (storedGrains + SandsOfTime.GRAINS_PASSIVE_GAIN_RATE.get() < SandsOfTime.POUCH_CAPACITY.get()) {
+				setStoredGrains(stack, storedGrains + SandsOfTime.GRAINS_PASSIVE_GAIN_RATE.get());
 			}
 		}
 
 		// remove time from any other TIAB items in the player's inventory
 		// because this is relatively expensive, only do it every 10 seconds,
 		// and only on bottles that have time stored in them
-		if (level.getGameTime() % (20 * 10) == 0 && getStoredGrains(stack) != 0) {
+		if (SandsOfTime.LIMITED_TEMPORAL_POUCH.get() && level.getGameTime() % (20 * 10) == 0 && getStoredGrains(stack) != 0) {
 			for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
 				ItemStack invStack = player.getInventory().getItem(i);
 				if (invStack.getItem() == this) {
