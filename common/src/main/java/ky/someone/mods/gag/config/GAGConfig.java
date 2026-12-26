@@ -22,6 +22,18 @@ public interface GAGConfig {
 				"(You can also selectively disable this mechanic for certain block entities using the gag:do_not_accelerate tag)"
 		);
 
+		BooleanValue DO_GRAINS_PASSIVE_GAIN = GROUP.addBoolean("doGrainsPassiveGain", true)
+				.comment("If true, the Temporal Pouch should accumlate grains while in player inventories")
+				.comment("Disabling this leaves no intended way to gain grains in a pouch, the modpack developer would have to add their own");
+
+		IntValue GRAINS_PASSIVE_GAIN_RATE = GROUP.addInt("grainsPassiveGainRate", 20, 1, Integer.MAX_VALUE)
+				.comment("However many grains the Temporal Pouch gains every second in a player inventory")
+				.comment("(Requires \"doGrainsPassiveGain\" to be enabled)");
+
+		BooleanValue LIMITED_TEMPORAL_POUCH = GROUP.addBoolean("limitedTemporalPouch", true)
+				.comment("If true, extra temporal pouches in the inventory will have their time removed every 10 seconds")
+				.comment("Disabling this allows multiple pouches in the inventory to all accumulate time at once");
+
 		IntValue POUCH_CAPACITY = GROUP.addInt("pouchCapacity", Integer.MAX_VALUE, 0, Integer.MAX_VALUE)
 				.comment("Max amount of grains a Pouch can hold");
 
